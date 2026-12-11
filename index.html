@@ -42,7 +42,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 16px;
       max-width: 1380px;
       width: 100%;
       margin: 0 auto;
@@ -50,12 +50,12 @@
     }
 
     .banner-img {
-      height: 46px;
+      height: 82px;
       width: auto;
-      max-width: 210px;
-      border-radius: 8px;
+      max-width: 280px;
+      border-radius: 10px;
       border: 2px solid var(--dourado);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
       object-fit: cover;
     }
 
@@ -64,7 +64,7 @@
     }
 
     h1 {
-      font-size: clamp(1.2rem, 1.9vw, 1.65rem);
+      font-size: clamp(1.3rem, 2.1vw, 1.8rem);
       color: var(--dourado);
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
       letter-spacing: 0.8px;
@@ -72,14 +72,14 @@
     }
 
     .subtitulo {
-      font-size: clamp(0.76rem, 1vw, 0.9rem);
+      font-size: clamp(0.8rem, 1.05vw, 0.95rem);
       color: #dbeafe;
-      margin-top: 2px;
+      margin-top: 3px;
     }
 
     .container {
       display: grid;
-      grid-template-columns: 300px 1fr;
+      grid-template-columns: 290px 1fr;
       gap: 14px;
       max-width: 1380px;
       width: 100%;
@@ -102,7 +102,7 @@
         text-align: center;
       }
       .banner-img {
-        height: 68px;
+        height: 95px;
       }
     }
 
@@ -123,8 +123,8 @@
     }
 
     .bola-atual {
-      width: clamp(92px, 13vh, 126px);
-      height: clamp(92px, 13vh, 126px);
+      width: clamp(88px, 12.5vh, 120px);
+      height: clamp(88px, 12.5vh, 120px);
       border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #ffffff 0%, #e2e8f0 70%, #94a3b8 100%);
       border: 5px solid var(--dourado);
@@ -143,14 +143,14 @@
     }
 
     .bola-letra {
-      font-size: clamp(1rem, 1.6vh, 1.35rem);
+      font-size: clamp(0.95rem, 1.5vh, 1.3rem);
       font-weight: 800;
       color: var(--azul-claro);
       line-height: 1;
     }
 
     .bola-numero {
-      font-size: clamp(2.2rem, 4vh, 3.1rem);
+      font-size: clamp(2.1rem, 3.8vh, 3rem);
       font-weight: 900;
       line-height: 1;
     }
@@ -297,14 +297,14 @@
       border-radius: 7px;
       background: rgba(4, 29, 74, 0.65);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      color: rgba(255, 255, 255, 0.38);
+      color: rgba(255, 255, 255, 0.42);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: clamp(0.78rem, 1.5vh, 1.05rem);
+      font-size: clamp(0.8rem, 1.5vh, 1.05rem);
       transition: all 0.2s ease;
-      min-height: 30px;
+      min-height: 28px;
     }
 
     .celula-num.sorteado {
@@ -369,7 +369,14 @@
 
   <script>
     const STORAGE_KEY = 'bingo_blue_2026_sorteados';
-    let sorteados = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    let sorteados = [];
+
+    try {
+      const salvo = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (Array.isArray(salvo)) sorteados = salvo;
+    } catch (e) {
+      sorteados = [];
+    }
 
     function obterLetra(num) {
       if (num <= 15) return 'B';
@@ -381,7 +388,9 @@
 
     function construirTabuleiro() {
       const tabuleiro = document.getElementById('tabuleiro');
+      if (!tabuleiro) return;
       tabuleiro.innerHTML = '';
+
       const grupos = [
         { letra: 'B', inicio: 1, fim: 15 },
         { letra: 'I', inicio: 16, fim: 30 },
@@ -402,8 +411,8 @@
         for (let i = grupo.inicio; i <= grupo.fim; i++) {
           const celula = document.createElement('div');
           celula.className = 'celula-num';
-          celula.id = `num-${i}`;
-          celula.textContent = i.toString().padStart(2, '0');
+          celula.id = 'num-' + i;
+          celula.textContent = String(i).padStart(2, '0');
           linha.appendChild(celula);
         }
 
@@ -417,8 +426,78 @@
       });
 
       sorteados.forEach((num, index) => {
-        const celula = document.getElementById(`num-${num}`);
+        const celula = document.getElementById('num-' + num);
         if (celula) {
           celula.classList.add('sorteado');
           if (index === sorteados.length - 1) {
-            celula
+            celula.classList.add('ultimo');
+          }
+        }
+      });
+
+      const letraEl = document.getElementById('letraAtual');
+      const numeroEl = document.getElementById('numeroAtual');
+
+      if (sorteados.length > 0) {
+        const ultimo = sorteados[sorteados.length - 1];
+        letraEl.textContent = obterLetra(ultimo);
+        numeroEl.textContent = String(ultimo).padStart(2, '0');
+      } else {
+        letraEl.textContent = '-';
+        numeroEl.textContent = '--';
+      }
+
+      const listaUltimas = document.getElementById('listaUltimas');
+      listaUltimas.innerHTML = '';
+      const ultimos5 = sorteados.slice(-5).reverse();
+      ultimos5.forEach(num => {
+        const mini = document.createElement('div');
+        mini.className = 'mini-bola';
+        mini.innerHTML = '<span>' + obterLetra(num) + '</span>' + String(num).padStart(2, '0');
+        listaUltimas.appendChild(mini);
+      });
+
+      document.getElementById('contador').textContent = 'Sorteados: ' + sorteados.length + ' de 75';
+      document.getElementById('btnSortear').disabled = sorteados.length >= 75;
+    }
+
+    function sortearNumero() {
+      if (sorteados.length >= 75) return;
+
+      const disponiveis = [];
+      for (let i = 1; i <= 75; i++) {
+        if (!sorteados.includes(i)) disponiveis.push(i);
+      }
+
+      const indiceAleatorio = Math.floor(Math.random() * disponiveis.length);
+      const numeroSorteado = disponiveis[indiceAleatorio];
+
+      sorteados.push(numeroSorteado);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(sorteados));
+      } catch (e) {}
+
+      const bola = document.getElementById('bolaAtual');
+      bola.classList.remove('animar');
+      void bola.offsetWidth;
+      bola.classList.add('animar');
+
+      atualizarInterface();
+    }
+
+    function reiniciarBingo() {
+      if (sorteados.length === 0) return;
+      if (confirm('Tem certeza que deseja zerar todos os números sorteados?')) {
+        sorteados = [];
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+        atualizarInterface();
+      }
+    }
+
+    construirTabuleiro();
+    atualizarInterface();
+  </script>
+</body>
+</html>
