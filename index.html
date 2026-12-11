@@ -27,8 +27,8 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      padding: 8px 14px;
-      gap: 8px;
+      padding: 6px 12px;
+      gap: 6px;
     }
 
     @media (min-width: 901px) {
@@ -42,7 +42,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 16px;
+      gap: 18px;
       max-width: 1380px;
       width: 100%;
       margin: 0 auto;
@@ -50,9 +50,9 @@
     }
 
     .banner-img {
-      height: 82px;
+      height: 124px;
       width: auto;
-      max-width: 280px;
+      max-width: 360px;
       border-radius: 10px;
       border: 2px solid var(--dourado);
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
@@ -64,7 +64,7 @@
     }
 
     h1 {
-      font-size: clamp(1.3rem, 2.1vw, 1.8rem);
+      font-size: clamp(1.35rem, 2.2vw, 1.9rem);
       color: var(--dourado);
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
       letter-spacing: 0.8px;
@@ -72,15 +72,15 @@
     }
 
     .subtitulo {
-      font-size: clamp(0.8rem, 1.05vw, 0.95rem);
+      font-size: clamp(0.82rem, 1.1vw, 0.98rem);
       color: #dbeafe;
       margin-top: 3px;
     }
 
     .container {
       display: grid;
-      grid-template-columns: 290px 1fr;
-      gap: 14px;
+      grid-template-columns: 280px 1fr;
+      gap: 12px;
       max-width: 1380px;
       width: 100%;
       margin: 0 auto;
@@ -102,7 +102,7 @@
         text-align: center;
       }
       .banner-img {
-        height: 95px;
+        height: 110px;
       }
     }
 
@@ -110,7 +110,7 @@
       background: rgba(255, 255, 255, 0.08);
       border: 2px solid var(--dourado);
       border-radius: 14px;
-      padding: 10px 14px;
+      padding: 8px 12px;
       text-align: center;
       backdrop-filter: blur(8px);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
@@ -118,13 +118,13 @@
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       min-height: 0;
     }
 
     .bola-atual {
-      width: clamp(88px, 12.5vh, 120px);
-      height: clamp(88px, 12.5vh, 120px);
+      width: clamp(78px, 11vh, 106px);
+      height: clamp(78px, 11vh, 106px);
       border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #ffffff 0%, #e2e8f0 70%, #94a3b8 100%);
       border: 5px solid var(--dourado);
@@ -143,22 +143,22 @@
     }
 
     .bola-letra {
-      font-size: clamp(0.95rem, 1.5vh, 1.3rem);
+      font-size: clamp(0.88rem, 1.4vh, 1.15rem);
       font-weight: 800;
       color: var(--azul-claro);
       line-height: 1;
     }
 
     .bola-numero {
-      font-size: clamp(2.1rem, 3.8vh, 3rem);
+      font-size: clamp(1.9rem, 3.4vh, 2.65rem);
       font-weight: 900;
       line-height: 1;
     }
 
     .btn-sortear {
       width: 100%;
-      padding: clamp(8px, 1.1vh, 11px);
-      font-size: clamp(0.95rem, 1.3vw, 1.08rem);
+      padding: clamp(7px, 1vh, 10px);
+      font-size: clamp(0.92rem, 1.25vw, 1.05rem);
       font-weight: 800;
       text-transform: uppercase;
       color: var(--azul-escuro);
@@ -192,9 +192,9 @@
     }
 
     .ultimas-chamadas h3 {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--dourado);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
@@ -203,12 +203,12 @@
       display: flex;
       justify-content: center;
       gap: 5px;
-      min-height: 32px;
+      min-height: 30px;
     }
 
     .mini-bola {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       background: var(--branco);
       color: var(--azul-escuro);
@@ -218,12 +218,12 @@
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       line-height: 1;
     }
 
     .mini-bola span {
-      font-size: 0.52rem;
+      font-size: 0.5rem;
       color: var(--azul-claro);
     }
 
@@ -233,13 +233,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      padding-top: 5px;
+      padding-top: 4px;
       border-top: 1px solid rgba(255, 255, 255, 0.14);
       flex-shrink: 0;
     }
 
     .contador {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: #e2e8f0;
       font-weight: 600;
     }
@@ -248,10 +248,10 @@
       background: transparent;
       border: 1px solid rgba(255, 255, 255, 0.35);
       color: #cbd5e1;
-      padding: 4px 9px;
+      padding: 4px 8px;
       border-radius: 6px;
       cursor: pointer;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       transition: 0.2s;
     }
 
@@ -265,18 +265,18 @@
       background: rgba(255, 255, 255, 0.08);
       border: 2px solid rgba(245, 197, 66, 0.5);
       border-radius: 14px;
-      padding: 10px 12px;
+      padding: 8px 10px;
       backdrop-filter: blur(8px);
       display: grid;
       grid-template-rows: repeat(5, 1fr);
-      gap: 6px;
+      gap: 5px;
       min-height: 0;
     }
 
     .linha-bingo {
       display: grid;
-      grid-template-columns: 40px repeat(15, 1fr);
-      gap: 5px;
+      grid-template-columns: 38px repeat(15, 1fr);
+      gap: 4px;
       align-items: stretch;
       min-height: 0;
     }
@@ -285,8 +285,8 @@
       background: linear-gradient(180deg, #ffe07d 0%, var(--dourado) 100%);
       color: var(--azul-escuro);
       font-weight: 900;
-      font-size: clamp(1rem, 1.8vh, 1.35rem);
-      border-radius: 8px;
+      font-size: clamp(0.95rem, 1.65vh, 1.25rem);
+      border-radius: 7px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -294,7 +294,7 @@
     }
 
     .celula-num {
-      border-radius: 7px;
+      border-radius: 6px;
       background: rgba(4, 29, 74, 0.65);
       border: 1px solid rgba(255, 255, 255, 0.14);
       color: rgba(255, 255, 255, 0.42);
@@ -302,9 +302,9 @@
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: clamp(0.8rem, 1.5vh, 1.05rem);
+      font-size: clamp(0.75rem, 1.4vh, 1rem);
       transition: all 0.2s ease;
-      min-height: 28px;
+      min-height: 24px;
     }
 
     .celula-num.sorteado {
