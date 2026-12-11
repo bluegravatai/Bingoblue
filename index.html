@@ -27,8 +27,8 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      padding: 10px 16px;
-      gap: 10px;
+      padding: 8px 14px;
+      gap: 8px;
     }
 
     @media (min-width: 901px) {
@@ -42,20 +42,20 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      max-width: 1360px;
+      gap: 12px;
+      max-width: 1380px;
       width: 100%;
       margin: 0 auto;
       flex-shrink: 0;
     }
 
     .banner-img {
-      height: 58px;
+      height: 46px;
       width: auto;
-      max-width: 240px;
-      border-radius: 10px;
+      max-width: 210px;
+      border-radius: 8px;
       border: 2px solid var(--dourado);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
       object-fit: cover;
     }
 
@@ -64,24 +64,24 @@
     }
 
     h1 {
-      font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+      font-size: clamp(1.2rem, 1.9vw, 1.65rem);
       color: var(--dourado);
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
       letter-spacing: 0.8px;
-      line-height: 1.1;
+      line-height: 1.05;
     }
 
     .subtitulo {
-      font-size: clamp(0.82rem, 1.1vw, 0.98rem);
+      font-size: clamp(0.76rem, 1vw, 0.9rem);
       color: #dbeafe;
       margin-top: 2px;
     }
 
     .container {
       display: grid;
-      grid-template-columns: 310px 1fr;
-      gap: 16px;
-      max-width: 1360px;
+      grid-template-columns: 300px 1fr;
+      gap: 14px;
+      max-width: 1380px;
       width: 100%;
       margin: 0 auto;
       flex: 1;
@@ -102,15 +102,15 @@
         text-align: center;
       }
       .banner-img {
-        height: 76px;
+        height: 68px;
       }
     }
 
     .painel-sorteio {
       background: rgba(255, 255, 255, 0.08);
       border: 2px solid var(--dourado);
-      border-radius: 16px;
-      padding: 14px 16px;
+      border-radius: 14px;
+      padding: 10px 14px;
       text-align: center;
       backdrop-filter: blur(8px);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
@@ -118,21 +118,22 @@
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 6px;
+      min-height: 0;
     }
 
     .bola-atual {
-      width: clamp(118px, 16vh, 152px);
-      height: clamp(118px, 16vh, 152px);
+      width: clamp(92px, 13vh, 126px);
+      height: clamp(92px, 13vh, 126px);
       border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #ffffff 0%, #e2e8f0 70%, #94a3b8 100%);
-      border: 6px solid var(--dourado);
+      border: 5px solid var(--dourado);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       color: var(--azul-escuro);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), inset 0 -5px 10px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45), inset 0 -4px 8px rgba(0, 0, 0, 0.2);
       transition: transform 0.25s ease;
       flex-shrink: 0;
     }
@@ -142,28 +143,28 @@
     }
 
     .bola-letra {
-      font-size: clamp(1.2rem, 2vh, 1.65rem);
+      font-size: clamp(1rem, 1.6vh, 1.35rem);
       font-weight: 800;
       color: var(--azul-claro);
       line-height: 1;
     }
 
     .bola-numero {
-      font-size: clamp(2.8rem, 5vh, 3.8rem);
+      font-size: clamp(2.2rem, 4vh, 3.1rem);
       font-weight: 900;
       line-height: 1;
     }
 
     .btn-sortear {
       width: 100%;
-      padding: clamp(10px, 1.5vh, 14px);
-      font-size: clamp(1rem, 1.5vw, 1.18rem);
+      padding: clamp(8px, 1.1vh, 11px);
+      font-size: clamp(0.95rem, 1.3vw, 1.08rem);
       font-weight: 800;
       text-transform: uppercase;
       color: var(--azul-escuro);
       background: linear-gradient(180deg, #ffe07d 0%, var(--dourado) 100%);
       border: none;
-      border-radius: 12px;
+      border-radius: 10px;
       cursor: pointer;
       box-shadow: 0 4px 0 var(--dourado-escuro), 0 6px 12px rgba(0, 0, 0, 0.3);
       transition: all 0.15s ease;
@@ -187,12 +188,13 @@
 
     .ultimas-chamadas {
       width: 100%;
+      flex-shrink: 0;
     }
 
     .ultimas-chamadas h3 {
-      font-size: 0.8rem;
+      font-size: 0.72rem;
       color: var(--dourado);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
@@ -200,13 +202,13 @@
     .lista-ultimas {
       display: flex;
       justify-content: center;
-      gap: 6px;
-      min-height: 38px;
+      gap: 5px;
+      min-height: 32px;
     }
 
     .mini-bola {
-      width: 38px;
-      height: 38px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       background: var(--branco);
       color: var(--azul-escuro);
@@ -214,4 +216,209 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.72rem;
+      line-height: 1;
+    }
+
+    .mini-bola span {
+      font-size: 0.52rem;
+      color: var(--azul-claro);
+    }
+
+    .rodape-painel {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 5px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      flex-shrink: 0;
+    }
+
+    .contador {
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    .btn-reiniciar {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #cbd5e1;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.74rem;
+      transition: 0.2s;
+    }
+
+    .btn-reiniciar:hover {
+      background: rgba(239, 68, 68, 0.25);
+      border-color: #ef4444;
+      color: #fff;
+    }
+
+    .painel-tabuleiro {
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid rgba(245, 197, 66, 0.5);
+      border-radius: 14px;
+      padding: 10px 12px;
+      backdrop-filter: blur(8px);
+      display: grid;
+      grid-template-rows: repeat(5, 1fr);
+      gap: 6px;
+      min-height: 0;
+    }
+
+    .linha-bingo {
+      display: grid;
+      grid-template-columns: 40px repeat(15, 1fr);
+      gap: 5px;
+      align-items: stretch;
+      min-height: 0;
+    }
+
+    .letra-coluna {
+      background: linear-gradient(180deg, #ffe07d 0%, var(--dourado) 100%);
+      color: var(--azul-escuro);
+      font-weight: 900;
+      font-size: clamp(1rem, 1.8vh, 1.35rem);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .celula-num {
+      border-radius: 7px;
+      background: rgba(4, 29, 74, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: clamp(0.78rem, 1.5vh, 1.05rem);
+      transition: all 0.2s ease;
+      min-height: 30px;
+    }
+
+    .celula-num.sorteado {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: var(--branco);
+      border: 2px solid var(--dourado);
+      box-shadow: 0 0 10px rgba(245, 197, 66, 0.55);
+    }
+
+    .celula-num.ultimo {
+      background: linear-gradient(180deg, #ffe07d 0%, var(--dourado) 100%);
+      color: var(--azul-escuro);
+      font-weight: 900;
+    }
+
+    @media (max-width: 768px) {
+      .painel-tabuleiro {
+        display: flex;
+        flex-direction: column;
+      }
+      .linha-bingo {
+        grid-template-columns: 36px repeat(5, 1fr);
+      }
+      .letra-coluna {
+        grid-row: span 3;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="Bingo Blue_ Confraternização 2026.png" alt="Confraternização Blue 2026 - Bingo Blue" class="banner-img" onerror="this.style.display='none'">
+    <div class="titulo-grupo">
+      <h1>BINGO BLUE</h1>
+      <p class="subtitulo">Confraternização Blue 2026 • Números de 1 a 75</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="painel-sorteio">
+      <div class="bola-atual" id="bolaAtual">
+        <span class="bola-letra" id="letraAtual">-</span>
+        <span class="bola-numero" id="numeroAtual">--</span>
+      </div>
+
+      <button class="btn-sortear" id="btnSortear" onclick="sortearNumero()">Sortear Número</button>
+
+      <div class="ultimas-chamadas">
+        <h3>Últimas 5 Chamadas</h3>
+        <div class="lista-ultimas" id="listaUltimas"></div>
+      </div>
+
+      <div class="rodape-painel">
+        <span class="contador" id="contador">Sorteados: 0 de 75</span>
+        <button class="btn-reiniciar" onclick="reiniciarBingo()">Reiniciar</button>
+      </div>
+    </section>
+
+    <section class="painel-tabuleiro" id="tabuleiro"></section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'bingo_blue_2026_sorteados';
+    let sorteados = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+
+    function obterLetra(num) {
+      if (num <= 15) return 'B';
+      if (num <= 30) return 'I';
+      if (num <= 45) return 'N';
+      if (num <= 60) return 'G';
+      return 'O';
+    }
+
+    function construirTabuleiro() {
+      const tabuleiro = document.getElementById('tabuleiro');
+      tabuleiro.innerHTML = '';
+      const grupos = [
+        { letra: 'B', inicio: 1, fim: 15 },
+        { letra: 'I', inicio: 16, fim: 30 },
+        { letra: 'N', inicio: 31, fim: 45 },
+        { letra: 'G', inicio: 46, fim: 60 },
+        { letra: 'O', inicio: 61, fim: 75 }
+      ];
+
+      grupos.forEach(grupo => {
+        const linha = document.createElement('div');
+        linha.className = 'linha-bingo';
+
+        const celulaLetra = document.createElement('div');
+        celulaLetra.className = 'letra-coluna';
+        celulaLetra.textContent = grupo.letra;
+        linha.appendChild(celulaLetra);
+
+        for (let i = grupo.inicio; i <= grupo.fim; i++) {
+          const celula = document.createElement('div');
+          celula.className = 'celula-num';
+          celula.id = `num-${i}`;
+          celula.textContent = i.toString().padStart(2, '0');
+          linha.appendChild(celula);
+        }
+
+        tabuleiro.appendChild(linha);
+      });
+    }
+
+    function atualizarInterface() {
+      document.querySelectorAll('.celula-num').forEach(el => {
+        el.classList.remove('sorteado', 'ultimo');
+      });
+
+      sorteados.forEach((num, index) => {
+        const celula = document.getElementById(`num-${num}`);
+        if (celula) {
+          celula.classList.add('sorteado');
+          if (index === sorteados.length - 1) {
+            celula
